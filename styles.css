@@ -288,3 +288,10 @@ header{background:#fff;color:var(--t);box-shadow:0 1px 8px #0001}
 .vsh-add-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border-radius:13px;background:linear-gradient(135deg,#ef4444,#b91c1c)!important;color:#fff!important;border:1px solid #991b1b!important;font-weight:800;box-shadow:0 5px 16px rgba(185,28,28,.32),0 0 0 3px rgba(239,68,68,.13);transition:transform .2s,filter .2s}
 .vsh-add-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 @media(max-width:650px){.vsh-head{grid-template-columns:1fr;gap:14px}.vsh-copy{align-items:stretch}.vsh-main-btn{width:100%}.vsh-actions{justify-content:stretch}.vsh-add-btn{width:100%}}
+
+/* ضمان ظهور أيقونات الأسواق حتى عند غياب ملف الصورة */
+.tp{position:relative;display:grid;place-items:center;background:rgba(255,255,255,.28)}
+.tp-fallback{display:none;position:absolute;inset:0;place-items:center;font-size:64px;line-height:1.1}
+.tp img{position:relative;z-index:1}
+.tile .tp-fallback{font-size:64px}
+@media(max-width:700px){.tile .tp-fallback{font-size:54px}}
