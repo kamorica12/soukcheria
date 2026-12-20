@@ -21,6 +21,13 @@
 .top .tr .post-btn:hover{background:#b45309!important;color:#fff!important}
 .top .tr [hidden]{display:none!important}
 @media(max-width:600px){.top .tr{gap:5px}.top .tr .btn{font-size:12px;padding:7px 9px}}
+/* مدخل دليل الأطباء البيطريين أسفل محتوى الصفحة الرئيسية */
+.vet-directory-entry{margin:22px auto 28px;padding:18px 20px;border:1px solid #bbf7d0;border-radius:16px;background:linear-gradient(135deg,#f0fdf4,#fff);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.vet-directory-entry h2{margin:0 0 5px;color:#14532d;font-size:20px}
+.vet-directory-entry p{margin:0;color:#475569;font-size:14px}
+.vet-directory-entry .vet-directory-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#14532d;color:#fff;text-decoration:none;border-radius:10px;padding:11px 16px;font-weight:700}
+.vet-directory-entry .vet-directory-btn:hover{background:#166534}
+@media(max-width:600px){.vet-directory-entry{align-items:stretch}.vet-directory-entry .vet-directory-btn{width:100%}}
 </style>
 </head>
 <body>
@@ -33,9 +40,16 @@
 <button type="button" class="btn sm account-btn" id="logout-btn" hidden>خروج ⎋</button>
 <a href="#/post" class="btn sm post-btn" id="post-link">📢 أضف إعلانك</a>
 </div></div>
-<div class="nav2"><div class="w"><nav id="nav"><a href="#/">🏠 الرئيسية</a><a href="#/c/sheep">الأغنام</a><a href="#/c/goat">الماعز</a><a href="#/c/cow">الأبقار</a><a href="#/c/camel">الإبل</a><a href="#/c/horse">الأحصنة</a><a href="#/c/rabbit">الأرانب</a><a href="#/c/poultry">الدواجن</a><a href="#/c/birds">طيور الزينة</a><a href="#/bees">النحل والعسل</a><a href="#/c/feed">الأعلاف</a><a href="#/vet">🩺 الخدمات البيطرية</a><a href="#/breeds">🧬 اختر سلالتك</a><a href="#/me">👤 حسابي</a></nav></div></div>
+<div class="nav2"><div class="w"><nav id="nav"><a href="#/">🏠 الرئيسية</a><a href="#/c/sheep">الأغنام</a><a href="#/c/goat">الماعز</a><a href="#/c/cow">الأبقار</a><a href="#/c/camel">الإبل</a><a href="#/c/horse">الأحصنة</a><a href="#/c/rabbit">الأرانب</a><a href="#/c/poultry">الدواجن</a><a href="#/c/birds">طيور الزينة</a><a href="#/bees">النحل والعسل</a><a href="#/c/feed">الأعلاف</a><a href="#/breeds">🧬 اختر سلالتك</a><a href="#/me">👤 حسابي</a></nav></div></div>
 </header>
 <main id="app" class="w"></main>
+<section class="w vet-directory-entry" aria-labelledby="vet-directory-title">
+  <div>
+    <h2 id="vet-directory-title">📍 دليل الأطباء البيطريين</h2>
+    <p>ابحث عن طبيب بيطري أو عيادة حسب الولاية والبلدية ونوع الخدمة.</p>
+  </div>
+  <a class="vet-directory-btn" href="#/vet">🩺 اعثر على طبيب بيطري</a>
+</section>
 <footer><div class="w"><b>سوق الشريعة</b><br>كل ما يحتاجه المربي.. في سوق واحد.<br><span style="opacity:.75">بيانات الإعلانات تعبّر عن تصريح أصحابها وليست ضماناً للجودة. الإعلانات المعلّمة «تجريبي» لعرض التصميم فقط.</span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
