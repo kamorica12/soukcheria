@@ -62,26 +62,26 @@ function card(a){const fv=load("sc_fav").includes(a.id),im=(a.images||[])[0],c=C
 document.addEventListener("click",e=>{const f=e.target.closest("[data-f]");if(!f)return;e.preventDefault();e.stopPropagation();let l=load("sc_fav"),i=f.dataset.f;l=l.includes(i)?l.filter(x=>x!==i):[...l,i];save("sc_fav",l);f.textContent=l.includes(i)?"❤️":"🤍"},true);
 /* الرئيسية */
 function home(){const L=all(),cnt=k=>L.filter(a=>a.cat===k).length;
-const T=[["horse","سوق الأحصنة"],["camel","سوق الإبل"],["cow","سوق الأبقار"],["sheep","سوق الأغنام"],["goat","سوق الماعز"],["birds","سوق طيور الزينة"],["poultry","سوق الدواجن"],["rabbit","سوق الأرانب"],["feed","سوق الأعلاف"],["bees","سوق النحل والعسل"],["breeds","اختر سلالتك"]];
+const T=[["horse","سوق الأحصنة"],["camel","سوق الإبل"],["cow","سوق الأبقار"],["sheep","سوق الأغنام"],["goat","سوق الماعز"],["birds","سوق طيور الزينة"],["poultry","سوق الدواجن"],["rabbit","سوق الأرانب"],["feed","سوق الأعلاف"],["bees","سوق النحل والعسل"],["eid","أضاحي العيد"],["breeds","اختر سلالتك"]];
 const col=["#e8f4ea","#f6ead7","#e6f0fa","#fdf0d5","#f3e8f8","#fde2d6"],lk=k=>k==="vet"?"#/vet":k==="bees"?"#/bees":k==="breeds"?"#/breeds":"#/c/"+k;
 const ct=k=>k==="breeds"?"":k==="vet"?clinics().length:k==="bees"?cnt("bees")+cnt("honey"):cnt(k);
 app.innerHTML=`<section class="hero2"><img class="l" src="assets/hero-l.jpg" alt=""><div><h1>سوق الشريعة</h1><h3>السوق المتخصص في المواشي وتربية النحل</h3><span class="pill">انتقِ كبشك .. واختر الأفضل</span></div><img class="r" src="assets/hero-r.jpg" alt=""></section>
 <form class="sr2" id="hs"><input id="hq" data-ar placeholder="ابحث عن كبش، حصان، دجاج، عسل..." aria-label="بحث"><select id="hc" aria-label="القسم"><option value="all">جميع الأقسام</option>${Object.values(CN).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("")}</select><select id="hw"></select><button class="btn">🔍 بحث</button></form>
 <h2>📢 أحدث الإعلانات <a href="#/c/all">عرض الكل ›</a></h2>${L.length?`<div class="grid">${[...L].sort((a,b)=>(a.days||0)-(b.days||0)).slice(0,8).map(card).join("")}</div>`:`<div class="empty">لا توجد إعلانات بعد. كن أول من ينشر!<br><a class="btn sm" style="margin-top:8px" href="#/post">＋ أضف إعلانك</a></div>`}
 <h2>🏪 الأسواق</h2><div class="mk">${T.map((t,i)=>`<a class="tile" href="${lk(t[0])}" style="background:${col[i%6]}">${ct(t[0])!==""?`<em>${ct(t[0])} ${t[0]==="vet"?"عيادة":"إعلان"}</em>`:""}${t[0]==="breeds"?tp("breeds","🧬"):tp(t[0],CN[t[0]]?CN[t[0]][2]:"🩺")}<b>${t[1]}</b></a>`).join("")}</div>
-<h2>والمزيد</h2><div class="cats">${["eid","honey","gear","transport"].map(k=>`<a class="cat" href="#/c/${k}"><i>${CN[k][2]}</i>${CN[k][1]}</a>`).join("")}</div>
+<h2>والمزيد</h2><div class="cats">${["honey","gear","transport"].map(k=>`<a class="cat" href="#/c/${k}"><i>${CN[k][2]}</i>${CN[k][1]}</a>`).join("")}</div>
 <div class="trust"><div><i>✅</i>نشر مجاني في دقيقتين</div><div><i>💰</i>سعر نهائي أو للتفاوض</div><div><i>📸</i>حتى 8 صور لكل إعلان</div><div><i>📍</i>عيادات بيطرية على الخريطة</div></div>
 <div class="ban"><img class="f" src="assets/flag.jpg" alt=""><div><h2>مع سوق الشريعة .. مستقبل أفضل لتربية مواشيك ونحلك</h2><a class="btn" href="#/post">ابدأ الآن ›</a></div><img class="hd2" src="assets/herd.jpg" alt=""></div>
 <section class="vet-services-home" aria-labelledby="vet-services-title">
   <div class="vsh-head">
-    <div>
+    <div class="vsh-copy">
       <span class="vsh-kicker">🩺 خدمات للمربين</span>
       <h2 id="vet-services-title">الخدمات البيطرية</h2>
       <p>اعثر على طبيب بيطري أو عيادة قريبة، وتعرّف على الخدمات المتاحة حسب الولاية والبلدية.</p>
+      <a class="vsh-main-btn" href="#/vet">📍 ابحث عن عيادتك</a>
     </div>
     <div class="vsh-actions">
-      <a class="vsh-main-btn" href="#/vet">📍 اعثر على طبيب بيطري</a>
-      <a class="vsh-add-btn" href="#/vet/add">＋ سجّل عيادتك</a>
+      <a class="vsh-add-btn" href="#/vet/add">＋ سجّل عيادتك البيطرية</a>
     </div>
   </div>
   <div class="vsh-services">
