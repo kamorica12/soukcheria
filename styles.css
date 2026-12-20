@@ -1,239 +1,278 @@
 
-/* =========================================
-   دليل الأطباء والعيادات البيطرية
-   Veterinary Directory - سوق الشريعة
-========================================= */
+:root{--g:#14532d;--g2:#2f8f4e;--gl:#e8f4ea;--o:#ea7a12;--b:#1d6fb8;--bl:#e6f0fa;--bg:#f6f7f5;--c:#fff;--t:#17231b;--m:#5d6b61;--ln:#dde3dd;--r:14px}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Readex Pro',Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.6;font-size:16px}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+.w{max-width:1100px;margin:auto;padding:0 14px}
+header{background:var(--g);color:#fff;position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;gap:10px;height:58px}
+.logo{font-weight:700;font-size:19px;display:flex;gap:6px;align-items:center;white-space:nowrap}.logo small{font-weight:400;opacity:.8;font-size:12px}
+nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+nav a{padding:8px 11px;border-radius:99px;font-size:14px;white-space:nowrap}nav a:hover,nav a.on{background:rgba(255,255,255,.16)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--o);color:#fff;font-weight:600;cursor:pointer}
+.btn.s{background:var(--gl);color:var(--g)}.btn.o{background:#fff;border:1.5px solid var(--ln);color:var(--t)}.btn.g{background:var(--g)}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.hero{background:linear-gradient(160deg,var(--g),#0d3a1f);color:#fff;padding:26px 0 30px}
+.hero h1{font-size:clamp(24px,5vw,38px);line-height:1.25}.hero p{opacity:.85;margin:6px 0 16px}
+.sr{display:flex;gap:8px;background:#fff;border-radius:14px;padding:6px;max-width:720px}
+.sr input,.sr select{border:0;outline:0;background:none;min-height:44px;padding:0 10px;flex:1;color:var(--t);min-width:0}.sr select{flex:.6;border-inline-start:1px solid var(--ln)}
+h2{font-size:20px;margin:26px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}h2 a{font-size:14px;color:var(--g2);font-weight:400}
+.vet{background:var(--bl);border:1px solid #bcd7ef;border-radius:var(--r);padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}.vet b{color:var(--b);font-size:18px}.vet p{color:var(--m);font-size:14px;flex:1;min-width:200px}.vet .btn{background:var(--b)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.cat{background:var(--c);border:1px solid var(--ln);border-radius:var(--r);padding:12px 8px;text-align:center;font-size:14px;font-weight:600;cursor:pointer}.cat i{display:block;font-style:normal;font-size:26px}.cat:hover{border-color:var(--g2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
+.card{background:var(--c);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.ph{aspect-ratio:4/3;background:var(--gl);display:grid;place-items:center;font-size:44px;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover}
+.cb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}.ct{font-weight:600;font-size:15px}.sm2{font-size:13px;color:var(--g);background:var(--gl);padding:2px 8px;border-radius:8px;align-self:flex-start}
+.pr{font-weight:700;color:var(--o);font-size:17px}.pr small{color:var(--m);font-weight:400;font-size:12px}.mt{color:var(--m);font-size:13px}
+.tag{position:absolute;top:8px;inset-inline-start:8px;background:#0008;color:#fff;font-size:11px;padding:1px 8px;border-radius:8px}
+.fav{position:absolute;top:6px;inset-inline-end:6px;background:#fff;border:0;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:17px}
+.bee{background:linear-gradient(120deg,#fff4dc,#ffe7b0);border:1px solid #f1d28a;border-radius:var(--r);padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.bee b{font-size:18px}.bee p{flex:1;min-width:200px;color:#6b5420;font-size:14px}
+.cta{background:var(--g);color:#fff;border-radius:var(--r);padding:22px;text-align:center;margin:28px 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.chip{padding:8px 16px;border-radius:99px;border:1.5px solid var(--ln);background:#fff;cursor:pointer;font-size:14px}.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.lay{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start}
+.flt{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:14px}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}label b{color:var(--o)}
+.in{width:100%;min-height:44px;border:1.5px solid var(--ln);border-radius:10px;padding:8px 10px;background:#fff}.in:focus{outline:2px solid var(--g2);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fb{display:none}
+@media(max-width:800px){.lay{grid-template-columns:1fr}.flt{display:none}.fb{display:inline-flex}.flt.open{display:block;position:fixed;inset:auto 0 0 0;z-index:40;border-radius:20px 20px 0 0;max-height:82vh;overflow:auto;box-shadow:0 -10px 40px #0005}.ov{position:fixed;inset:0;background:#0006;z-index:30}}
+.form{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:16px;max-width:640px;margin:16px auto}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.big button{border:2px solid var(--ln);background:#fff;border-radius:14px;padding:16px 8px;cursor:pointer;font-weight:600}.big button small{display:block;font-weight:400;color:var(--m)}.big button.on{border-color:var(--g2);background:var(--gl)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--g2);font-weight:600}
+.err{color:#b3261e;font-size:13px;margin-top:8px}.ok{background:var(--gl);color:var(--g);padding:10px;border-radius:10px;margin-top:10px}
+.empty{text-align:center;padding:36px 12px;color:var(--m);background:#fff;border:1px dashed var(--ln);border-radius:var(--r)}
+.note{font-size:12px;color:var(--m);margin-top:6px}
+footer{background:#0d3a1f;color:#cfe3d3;margin-top:36px;padding:26px 0;font-size:14px}footer b{color:#fff}
+.sheet{position:fixed;inset:0;z-index:50;background:#0007;display:grid;place-items:center;padding:14px}.sheet>div{background:#fff;border-radius:16px;padding:18px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
 
-/* منطقة الدليل */
-#w {
-  margin-top: 22px;
-  margin-bottom: 28px;
-}
+header{background:#fff;color:var(--t);box-shadow:0 1px 8px #0001}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:8px}
+.logo{color:var(--g);font-size:22px;line-height:1.15}.logo img{border-radius:8px}.logo span{display:flex;flex-direction:column}.logo small{display:block;font-size:11px;color:var(--b);font-weight:400;opacity:1}
+.tr{display:flex;gap:8px;align-items:center}.tr select{border:1.5px solid var(--ln);border-radius:99px;padding:7px 10px;background:#fff;max-width:130px;min-height:36px}
+.nav2{background:var(--gl);border-top:1px solid var(--ln)}nav{margin:0;padding:6px 0}nav a{color:var(--g);font-weight:600}nav a:hover,nav a.on{background:var(--g);color:#fff}
+.btn.sm{background:var(--g)}
+.hero2{position:relative;margin:0 -14px;min-height:250px;background:linear-gradient(#cfe9f7,#eaf6e0 55%,#9fd27a);overflow:hidden;display:flex;justify-content:center;align-items:center;text-align:center;padding:24px 10px 40px}
+.hero2 img{position:absolute;bottom:0;height:88%;max-width:36%;object-fit:cover;object-position:top}.hero2 .l{left:0;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}.hero2 .r{right:0;-webkit-mask-image:linear-gradient(270deg,#000 70%,transparent);mask-image:linear-gradient(270deg,#000 70%,transparent)}
+.hero2 div{position:relative;max-width:46%;min-width:250px}.hero2 h1{font-size:clamp(28px,6vw,52px);color:var(--g);line-height:1.1}.hero2 h3{font-size:clamp(16px,3vw,24px);color:#2b3a2f;margin:6px 0 12px}.pill{display:inline-block;background:var(--g);color:#fff;padding:8px 20px;border-radius:99px;font-weight:700;font-size:clamp(14px,2.6vw,20px)}
+.sr2{display:flex;gap:6px;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:6px;margin:-26px auto 0;position:relative;max-width:900px;box-shadow:0 8px 24px #0002;flex-wrap:wrap}
+.sr2 input,.sr2 select{border:0;outline:0;background:none;min-height:46px;padding:0 10px;color:var(--t);min-width:0}.sr2 input{flex:2 1 180px}.sr2 select{flex:1 1 120px;border-inline-start:1px solid var(--ln)}.sr2 .btn{background:var(--b);flex:0 0 auto}
+.vet2{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:linear-gradient(100deg,var(--bl),#fff);border:1px solid #bcd7ef;border-radius:var(--r);padding:14px;margin-top:18px;position:relative;overflow:hidden}.vet2 img{height:110px;border-radius:12px}.vet2 b{font-size:22px;color:var(--b)}.vet2 p{color:var(--m);font-size:14px}.vet2 .pr1{position:absolute;top:0;inset-inline-start:14px;background:var(--o);color:#fff;font-size:12px;padding:2px 10px;border-radius:0 0 8px 8px}
+.cats2{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin-top:16px;scrollbar-width:thin}.cats2 .cat{flex:0 0 96px;padding:8px 4px}.cats2 .cat img{height:52px;width:auto;max-width:84px;object-fit:contain;margin:0 auto 4px;display:block}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}.tc{border-radius:var(--r);overflow:hidden;border:1px solid var(--ln);background:#fff;display:flex;flex-direction:column}.tc .th{padding:10px 12px}.tc b{font-size:19px;display:block}.tc small{color:var(--m)}.tc img{width:100%;height:120px;object-fit:cover}.tc .btn{margin:10px;min-height:40px}
+.tc.e{background:#eaf6e3}.tc.e b{color:var(--g)}.tc.m{background:#fdecee}.tc.m b{color:#c2283a}.tc.m .btn{background:#c2283a}.tc.h{background:var(--bl)}.tc.h b{color:var(--b)}.tc.h .btn{background:var(--b)}.tc.e .btn{background:var(--g)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;background:var(--gl);border-radius:var(--r);padding:14px;margin-top:26px}.trust div{font-size:14px;display:flex;gap:10px;align-items:center}.trust i{font-style:normal;font-size:28px}
+.ban{position:relative;margin:26px -14px 0;min-height:150px;background:linear-gradient(90deg,#e8f4d8,#f7e7b4);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden;color:var(--g)}.ban img{position:absolute;bottom:0;height:100%;object-fit:cover}.ban .f{left:0;-webkit-mask-image:linear-gradient(90deg,#000 60%,transparent);mask-image:linear-gradient(90deg,#000 60%,transparent)}.ban .hd2{right:0;max-width:30%;-webkit-mask-image:linear-gradient(270deg,#000 60%,transparent);mask-image:linear-gradient(270deg,#000 60%,transparent)}.ban div{position:relative;max-width:50%;min-width:230px}.ban h2{display:block;font-size:clamp(18px,3.5vw,30px);margin:0 0 10px}
+.bee.camel{background:linear-gradient(120deg,#f6ead7,#ecd3a8);border-color:#dcbd88}.bee.camel p{color:#6b4a1f}.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{border-radius:18px;padding:8px 8px 14px;text-align:center;border:1px solid var(--ln);min-height:168px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;position:relative;transition:transform .15s}.tile:hover{transform:translateY(-3px)}.tp{width:100%;height:112px;border-radius:12px;overflow:hidden;display:grid;place-items:center;margin-bottom:6px}.tp img{width:100%;height:100%;object-fit:cover}.tile i{font-style:normal;font-size:66px;line-height:1.1}.tile b{font-size:18px}.tile small{color:var(--m);font-size:13px}.tile em{z-index:2;position:absolute;top:8px;inset-inline-start:8px;font-style:normal;background:#fff;border-radius:99px;padding:0 9px;font-size:12px;font-weight:600}@media(max-width:700px){.mk{grid-template-columns:repeat(2,1fr)}.tile i{font-size:54px}.tile{min-height:150px}}.opt{font-weight:400;color:var(--m);font-size:12px}
+@media(max-width:700px){.hero2 img{max-width:28%;opacity:.9}.hero2 div{max-width:62%}.trio{grid-template-columns:1fr}.vet2{grid-template-columns:1fr}.vet2 img{display:none}.logo{font-size:18px}.tr select{max-width:100px}.ban img{opacity:.55}.ban div{max-width:100%}}
 
-/* عنوان الدليل */
-#w h1,
-#w h2 {
-  color: var(--g);
-  font-weight: 800;
-  margin-bottom: 12px;
-}
+/* ===== v3 ===== */
+.hide{display:none!important}
+.tile{min-height:0;padding:8px 8px 12px}.tp{aspect-ratio:1/1;height:auto}.tp i{font-size:64px}
+.mk{grid-template-columns:repeat(4,1fr)}@media(max-width:900px){.mk{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.mk{grid-template-columns:repeat(2,1fr)}}
+.tile b{font-size:16px}
+.pm{margin-top:4px}.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tb{position:relative;width:96px;border:2px solid var(--ln);border-radius:10px;overflow:hidden;background:#fff}.tb.main{border-color:var(--g2)}
+.tb img{width:100%;height:80px;object-fit:cover;display:block}.tb b{position:absolute;top:2px;inset-inline-start:2px;background:var(--g);color:#fff;font-size:10px;padding:0 5px;border-radius:6px}
+.tb div{display:flex}.tb button{border:0;background:#f1f3f1;flex:1;min-height:32px;cursor:pointer;font-size:14px}.tb button:hover{background:var(--gl)}
+.gal .gm{position:relative;aspect-ratio:4/3;background:#111;overflow:hidden;cursor:zoom-in}.gm img{width:100%;height:100%;object-fit:contain}
+.ga{position:absolute;top:50%;transform:translateY(-50%);background:#fffd;border:0;width:40px;height:40px;border-radius:50%;font-size:24px;cursor:pointer;z-index:2}.ga.l{left:8px}.ga.r{right:8px}
+.gc{position:absolute;bottom:8px;inset-inline-end:8px;background:#0008;color:#fff;font-size:12px;padding:1px 9px;border-radius:99px}
+.gt{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.gt img{width:64px;height:48px;object-fit:cover;border-radius:6px;opacity:.55;cursor:pointer;flex:0 0 auto}.gt img.on{opacity:1;outline:2px solid var(--g2)}
+.lb{position:fixed;inset:0;background:#000e;z-index:80;display:grid;place-items:center}.lb img{max-width:96vw;max-height:88vh}.lb .ga{background:#fff}.lb .x{position:absolute;top:12px;inset-inline-start:12px;background:#fff;border:0;border-radius:99px;width:40px;height:40px;font-size:20px;cursor:pointer}
+.toast{position:fixed;bottom:18px;left:14px;right:14px;margin:auto;max-width:420px;background:#17231b;color:#fff;padding:10px 14px;border-radius:12px;z-index:99;text-align:center;display:none}
+.chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chk label{margin:0;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--ln);border-radius:99px;padding:6px 12px;color:var(--t);font-size:14px;cursor:pointer}.chk input{width:auto}
+#mp{height:280px;border-radius:12px;border:1.5px solid var(--ln);margin-top:6px;z-index:1}
+.clc{background:#fff;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}.clc .ph{aspect-ratio:16/9}.clc .cb{gap:6px}.acts{display:flex;gap:6px;flex-wrap:wrap}.acts .btn{flex:1;min-width:110px;min-height:40px;font-size:14px;padding:0 10px}
+.ac{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}.ac a{border:1px solid var(--ln);border-radius:14px;background:#fff;overflow:hidden;text-align:center;font-weight:600}.ac a:hover{border-color:var(--g2)}.ac .tp{margin:0;border-radius:0}.ac span{display:block;padding:8px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px;margin-top:8px;flex-wrap:wrap}
 
-/* منطقة البحث والتصفية */
-#c,
-#sv,
-#an,
-#q,
-#cn {
-  border-radius: 12px;
-}
-
-/* حقول البحث */
-#w input,
-#w select {
-  min-height: 44px;
-  border: 1.5px solid var(--ln);
-  border-radius: 10px;
-  padding: 8px 12px;
-  background: #fff;
-  transition: border-color .2s, box-shadow .2s;
-}
-
-#w input:focus,
-#w select:focus {
-  outline: none;
-  border-color: var(--g2);
-  box-shadow: 0 0 0 3px rgba(47,143,78,.12);
-}
-
-/* زر البحث وإعادة التصفية */
-#w button {
-  cursor: pointer;
-}
-
-/* شبكة نتائج الأطباء */
-#rs {
-  display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(290px,1fr));
-  gap: 16px;
-  margin-top: 18px;
-  align-items: stretch;
-}
-
-/* بطاقة الطبيب البيطري */
-#rs .clc {
-  background: #fff;
-  border: 1px solid var(--ln);
-  border-radius: 16px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 3px 12px rgba(0,0,0,.045);
-  transition: transform .2s, box-shadow .2s, border-color .2s;
-}
-
-#rs .clc:hover {
-  transform: translateY(-4px);
-  border-color: #a8d5b3;
-  box-shadow: 0 9px 24px rgba(20,83,45,.12);
-}
-
-/* صورة العيادة */
-#rs .clc .ph {
-  aspect-ratio: 16/9;
-  background: var(--gl);
-  overflow: hidden;
-}
-
-#rs .clc .ph img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* محتوى البطاقة */
-#rs .clc .cb {
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  flex: 1;
-}
-
-/* اسم الطبيب */
-#rs .clc .ct {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--g);
-  line-height: 1.5;
-}
-
-/* معلومات الطبيب */
-#rs .clc .mt {
-  color: var(--m);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-/* نوع الخدمات */
-#rs .clc .sm2 {
-  background: var(--gl);
-  color: var(--g);
-  border-radius: 8px;
-  padding: 4px 10px;
-  font-size: 13px;
-  font-weight: 600;
-  width: fit-content;
-}
-
-/* رقم الهاتف */
-#rs .clc .phone-number {
-  display: inline-flex;
+/* زر إضافة العيادة البيطرية في الصفحة الرئيسية */
+.vet2{grid-template-columns:auto 1fr auto auto}
+.addcl{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 0 0 3px #fff,0 0 0 5px #f59e0b,0 6px 16px rgba(234,88,12,.35);animation:addpulse 2.2s ease-in-out infinite;transition:transform .15s}
+.addcl:hover{transform:translateY(-2px) scale(1.03)}
+.addcl .plus{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#ea580c;font-size:26px;font-weight:700;line-height:1;flex:none}
+.addcl b{display:block;font-size:16px;color:#fff;line-height:1.3}.addcl small{display:block;font-size:12px;opacity:.95}
+@keyframes addpulse{0%,100%{box-shadow:0 0 0 3px #fff,0 0 0 5px #f59e0b,0 6px 16px rgba(234,88,12,.35)}50%{box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(245,158,11,.45),0 6px 20px rgba(234,88,12,.5)}}
+@media(max-width:900px){.vet2{grid-template-columns:1fr}.vet2 img{display:none}.addcl{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.addcl{animation:none}}
+/* إصلاح ظهور أزرار الحساب في رأس الموقع */
+.top {
+  display: flex !important;
   align-items: center;
-  gap: 7px;
-  direction: ltr;
-  justify-content: flex-end;
-  background: #f0f8f1;
-  color: #14532d;
-  border: 1px solid #c8e5ce;
-  border-radius: 10px;
-  padding: 9px 12px;
-  font-size: 16px;
-  font-weight: 800;
-  margin-top: 6px;
-  overflow-wrap: anywhere;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-/* أزرار الاتصال والخريطة */
-#rs .clc .acts {
-  display: flex;
+.tr {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: auto;
-  padding-top: 12px;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
-#rs .clc .acts .btn {
-  flex: 1 1 110px;
-  min-height: 42px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 7px 10px;
-  text-align: center;
-  transition: .2s;
+.tr a {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex-shrink: 0;
 }
 
-/* زر الاتصال */
-#rs .clc .acts .btn:not(.o) {
-  background: var(--g);
-  color: #fff;
-}
-
-#rs .clc .acts .btn:not(.o):hover {
-  background: #2f8f4e;
-}
-
-/* زر الموقع والخريطة */
-#rs .clc .acts .btn.o {
-  background: #eaf3fc;
-  color: #1d6fb8;
-  border: 1px solid #c7dff4;
-}
-
-#rs .clc .acts .btn.o:hover {
-  background: #d7eafa;
-}
-
-/* شارة معلومات البطاقة */
-#rs .clc .tag {
-  border-radius: 8px;
-  font-weight: 700;
-}
-
-/* عدم وجود نتائج */
-#rs .empty {
-  grid-column: 1 / -1;
-  background: #fff;
-  border: 1px dashed #b9cdbd;
-  border-radius: 14px;
-  padding: 35px 15px;
-  color: var(--m);
-  text-align: center;
-  font-size: 15px;
-}
-
-/* توافق الدليل مع الهواتف */
 @media (max-width: 600px) {
-  #rs {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .top {
+    flex-wrap: wrap;
   }
 
-  #rs .clc .cb {
-    padding: 12px;
-  }
-
-  #rs .clc .ct {
-    font-size: 17px;
-  }
-
-  #rs .clc .acts .btn {
-    flex: 1 1 100%;
-  }
-
-  #rs .clc .phone-number {
+  .tr {
     width: 100%;
     justify-content: center;
   }
 }
 
-/* تقليل الحركة عند الحاجة */
-@media (prefers-reduced-motion: reduce) {
-  #rs .clc {
-    transition: none;
+/* ===== تحسين أزرار رأس الموقع ===== */
+
+/* أزرار حسابي والتسجيل والدخول والخروج */
+.tr a.btn {
+  background: #17231b !important;
+  color: #ffffff !important;
+  border: 1px solid #17231b !important;
+  font-weight: 700;
+  border-radius: 10px;
+  transition: all .2s ease;
+}
+
+.tr a.btn:hover {
+  background: #2f8f4e !important;
+  border-color: #2f8f4e !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+/* زر أضف إعلانك */
+.tr a[href="#/post"] {
+  background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+  color: #ffffff !important;
+  border: 2px solid #ea580c !important;
+  font-weight: 800;
+  padding-inline: 17px;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, .28);
+}
+
+.tr a[href="#/post"]:hover {
+  background: #c2410c !important;
+  border-color: #c2410c !important;
+  transform: translateY(-2px);
+}
+
+/* وضوح الكتابة في جميع الأزرار الصغيرة داخل الرأس */
+.tr .btn,
+.tr .btn span {
+  color: #ffffff !important;
+}
+
+/* تحسين العرض على الهاتف */
+@media (max-width: 600px) {
+  .tr {
+    justify-content: center;
+    gap: 7px;
   }
 
-  #rs .clc:hover {
-    transform: none;
+  .tr a.btn {
+    font-size: 13px;
+    padding-inline: 10px;
   }
+}
+
+
+/* =========================================
+   قسم الخدمات البيطرية في نهاية الرئيسية
+========================================= */
+.vet-services-home{
+  margin:26px 0 30px;
+  padding:20px;
+  border:1px solid #bcd7ef;
+  border-radius:18px;
+  background:linear-gradient(135deg,#edf6ff 0%,#fff 72%);
+  box-shadow:0 5px 18px rgba(29,111,184,.07);
+}
+.vsh-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.vsh-kicker{
+  display:inline-block;
+  color:var(--b);
+  background:#dcecfb;
+  border-radius:99px;
+  padding:4px 11px;
+  font-size:12px;
+  font-weight:700;
+}
+.vet-services-home .vsh-head h2{
+  display:block;
+  color:var(--g);
+  margin:8px 0 4px;
+  font-size:23px;
+}
+.vsh-head p{
+  color:var(--m);
+  font-size:14px;
+  max-width:620px;
+}
+.vsh-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.vsh-actions a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:9px 15px;
+  border-radius:11px;
+  font-weight:700;
+  text-align:center;
+  transition:transform .2s,filter .2s;
+}
+.vsh-actions a:hover{transform:translateY(-2px);filter:brightness(.96)}
+.vsh-main-btn{background:var(--b);color:#fff}
+.vsh-add-btn{background:#fff;color:var(--g);border:1px solid #b8d7c0}
+.vsh-services{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:17px;
+}
+.vsh-service{
+  display:inline-flex;
+  align-items:center;
+  background:#fff;
+  border:1px solid #d8e6f1;
+  border-radius:10px;
+  padding:7px 11px;
+  color:#294b65;
+  font-size:13px;
+  font-weight:600;
+}
+.vsh-foot{
+  border-top:1px solid #d9e7f2;
+  margin-top:16px;
+  padding-top:11px;
+  color:var(--m);
+  font-size:13px;
+}
+.vsh-foot b{color:var(--g)}
+@media(max-width:650px){
+  .vet-services-home{padding:15px}
+  .vsh-head{align-items:stretch}
+  .vsh-actions{display:grid;grid-template-columns:1fr}
+  .vsh-actions a{width:100%}
+  .vsh-service{font-size:12px}
 }
