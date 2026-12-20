@@ -17,7 +17,7 @@ const SV=["الفحص والتشخيص البيطري","علاج الأغنام 
 const VA=[["sheep","أغنام"],["goat","ماعز"],["cow","أبقار"],["camel","إبل"],["horse","خيول"],["rabbit","أرانب"],["poultry","دواجن"]];
 const REMOTE={rabbit:"https://images.unsplash.com/photo-1617398881039-4c977f633b0e?auto=format&fit=crop&w=480&h=480&q=70"};
 window.imgFail=(el,k,em)=>{if(REMOTE[k]&&!el.dataset.r){el.dataset.r=1;el.src=REMOTE[k]}else el.outerHTML="<i>"+em+"</i>"};
-const tp=(k,em)=>`<div class="tp"><img src="assets/markets/${k}.jpg" alt="" loading="lazy" onerror="imgFail(this,'${k}','${em}')"></div>`;
+const tp=(k,em)=>`<div class="tp"><span class="tp-fallback" aria-hidden="true">${em}</span><img src="assets/markets/${k}.jpg" alt="${em}" loading="lazy" onerror="this.style.display='none';this.previousElementSibling.style.display='grid'"></div>`;
 const mkTitle=d=>d.replace(/\s+/g," ").trim().slice(0,60);
 /* بيانات تجريبية (للوضع المحلي فقط) */
 const HASIMG=["sheep","goat","cow","camel","horse","feed","poultry","birds","bees","rabbit"];
