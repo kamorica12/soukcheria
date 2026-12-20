@@ -95,3 +95,39 @@ header{background:#fff;color:var(--t);box-shadow:0 1px 8px #0001}
 @keyframes addpulse{0%,100%{box-shadow:0 0 0 3px #fff,0 0 0 5px #f59e0b,0 6px 16px rgba(234,88,12,.35)}50%{box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(245,158,11,.45),0 6px 20px rgba(234,88,12,.5)}}
 @media(max-width:900px){.vet2{grid-template-columns:1fr}.vet2 img{display:none}.addcl{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.addcl{animation:none}}
+/* إصلاح ظهور أزرار الحساب في رأس الموقع */
+.top {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tr {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.tr a {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .top {
+    flex-wrap: wrap;
+  }
+
+  .tr {
+    width: 100%;
+    justify-content: center;
+  }
+}
