@@ -1,4 +1,3 @@
-
 /* سوق الشريعة — الواجهة (HTML/JS بدون بناء). التخزين: Supabase إن وُضعت بياناته في config.js، وإلا وضع تجريبي محلي. */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const app=$("#app"),C=window.SOUK||{},COM=window.COMMUNES||{},W=Object.keys(COM);
@@ -59,7 +58,6 @@ rec.images=await uploadImgs(rec._items);delete rec._items;const l=load(loc);if(i
 async function delRec(tbl,loc,id,imgs){if(SB){const{error}=await SB.from(tbl).delete().eq("id",id);if(error){toast("تعذر الحذف");return false}await dropImgs(imgs||[]);stale()}else save(loc,load(loc).filter(x=>x.id!==id));return true}
 /* بطاقات */
 const priceH=a=>a.nego?'<div class="pr">السعر: للتفاوض</div>':`<div class="pr">${fmt(a.price)} <small>سعر نهائي</small></div>`;
-
 function card(a){const fv=load("sc_fav").includes(a.id),im=(a.images||[])[0],c=CN[a.cat];return`<a class="card" href="#/ad/${a.id}"><div class="ph">${im?`<img src="${esc(im)}" loading="lazy" alt="">`:c[2]}</div>${a.demo?'<span class="tag">تجريبي</span>':""}<button class="fav" data-f="${a.id}" aria-label="مفضلة">${fv?"❤️":"🤍"}</button><div class="cb"><span class="sm2">${c[1]}</span><div class="ct">${esc(a.title)}</div>${priceH(a)}<div class="mt">📍 ${esc(a.wil)}${a.com?" · "+esc(a.com):""}</div></div></a>`}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-f]");if(!f)return;e.preventDefault();e.stopPropagation();let l=load("sc_fav"),i=f.dataset.f;l=l.includes(i)?l.filter(x=>x!==i):[...l,i];save("sc_fav",l);f.textContent=l.includes(i)?"❤️":"🤍"},true);
 /* الرئيسية */
@@ -120,7 +118,6 @@ $("#cl").onclick=()=>{$$("#fl input,#fl select,#q").forEach(e=>e.value="");kind=
 /* معرض الصور */
 function gallery(host,imgs,fallback){if(!imgs.length){host.innerHTML=`<div class="ph" style="font-size:80px">${fallback}</div>`;return}
 let i=0;host.innerHTML=`<div class="gal"><div class="gm"><img alt=""><span class="gc"></span>${imgs.length>1?'<button class="ga l" type="button">‹</button><button class="ga r" type="button">›</button>':""}</div>${imgs.length>1?`<div class="gt">${imgs.map((u,k)=>`<img src="${esc(u)}" data-k="${k}" alt="">`).join("")}</div>`:""}</div>`;
-
 const im=host.querySelector(".gm img"),gc=host.querySelector(".gc"),ts=$$(".gt img");
 const show=n=>{i=(n+imgs.length)%imgs.length;im.src=imgs[i];gc.textContent=`${i+1} / ${imgs.length}`;ts.forEach((t,k)=>t.classList.toggle("on",k===i))};show(0);
 const L=host.querySelector(".ga.l"),R=host.querySelector(".ga.r");if(L){L.onclick=e=>{e.stopPropagation();show(i+1)};R.onclick=e=>{e.stopPropagation();show(i-1)}}
@@ -228,4 +225,4 @@ if(h==="/")home();else if(p[1]==="bees")listPage("bees");else if(p[1]==="c"&&(p[
 else if(p[1]==="post"&&ok(p[2]))formPage(p[2]);else if(p[1]==="post")postChooser();else if(p[1]==="edit"){const a=all().find(x=>x.id===p[2]);a&&a.mine&&!a.demo?formPage(a.cat,a):app.innerHTML='<div class="empty">لا يمكنك تعديل هذا الإعلان.</div>'}
 else if(p[1]==="ad")adPage(p[2]);else if(p[1]==="breeds")breedsPage();else if(p[1]==="me")mePage("me");else if(p[1]==="register")mePage("register");else if(p[1]==="login")mePage("login");else home();
 if(SB&&ERR)app.insertAdjacentHTML("afterbegin",`<div class="err" style="margin:10px 0">${ERR}</div>`)}
-addEventListener("hashchange",route);route();
+addEventListener("hashchange",route);route
