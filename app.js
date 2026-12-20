@@ -16,8 +16,8 @@ const CN={};AN.forEach(a=>CN[a[0]]=[a[0],"سوق "+a[1],a[2]]);OT.forEach(o=>CN[
 const SV=["الفحص والتشخيص البيطري","علاج الأغنام والماعز","علاج الأبقار والإبل","علاج الخيول","العمليات الجراحية","العمليات القيصرية","التلقيح الاصطناعي","التلقيحات والتحصينات","متابعة الحمل والولادة","علاج الدواجن"];
 const VA=[["sheep","أغنام"],["goat","ماعز"],["cow","أبقار"],["camel","إبل"],["horse","خيول"],["rabbit","أرانب"],["poultry","دواجن"]];
 const REMOTE={rabbit:"https://images.unsplash.com/photo-1617398881039-4c977f633b0e?auto=format&fit=crop&w=480&h=480&q=70"};
-window.imgFail=(el,k,em)=>{if(REMOTE[k]&&!el.dataset.r){el.dataset.r=1;el.src=REMOTE[k]}else el.outerHTML="<i>"+em+"</i>"};
-const tp=(k,em)=>`<div class="tp"><span class="tp-fallback" aria-hidden="true">${em}</span><img src="assets/markets/${k}.jpg" alt="${em}" loading="lazy" onerror="this.style.display='none';this.previousElementSibling.style.display='grid'"></div>`;
+window.imgFail=(el,k,em)=>{if(REMOTE[k]&&!el.dataset.r){el.dataset.r=1;el.src=REMOTE[k]}else{el.style.display="none";if(el.previousElementSibling)el.previousElementSibling.style.display="grid"}};
+const tp=(k,em)=>`<div class="tp"><span class="tp-fallback" aria-hidden="true">${em}</span><img src="assets/markets/${k}.jpg" alt="${em}" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="imgFail(this,'${k}','${em}')"></div>`;
 const mkTitle=d=>d.replace(/\s+/g," ").trim().slice(0,60);
 /* بيانات تجريبية (للوضع المحلي فقط) */
 const HASIMG=["sheep","goat","cow","camel","horse","feed","poultry","birds","bees","rabbit"];
