@@ -12,11 +12,27 @@
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="styles.css">
+<style>
+/* تنسيق أزرار الشريط العلوي */
+.top .tr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top .tr .account-btn{background:#14532d!important;color:#fff!important;border:1px solid #14532d!important;font-weight:700}
+.top .tr .account-btn:hover{background:#166534!important;color:#fff!important}
+.top .tr .post-btn{background:#d97706!important;color:#fff!important;border:1px solid #d97706!important;font-weight:700;box-shadow:0 2px 8px #0002}
+.top .tr .post-btn:hover{background:#b45309!important;color:#fff!important}
+.top .tr [hidden]{display:none!important}
+@media(max-width:600px){.top .tr{gap:5px}.top .tr .btn{font-size:12px;padding:7px 9px}}
+</style>
 </head>
 <body>
 <header>
 <div class="w top"><a href="#/" class="logo"><img src="assets/logo.jpg" alt="" width="44" height="46"><span>سوق الشريعة<small>انتقِ الأفضل .. واستثمر بثقة</small></span></a>
-<div class="tr"><a href="#/me" class="btn o sm">👤 حسابي</a> <a href="#/register" class="btn s sm">📝 تسجيل</a> <a href="#/login" class="btn sm">🔐 دخول</a> <a href="#/post" class="btn sm">📢 أضف إعلانك</a></div></div>
+<div class="tr" id="account-actions">
+<a href="#/me" class="btn sm account-btn" id="account-link">👤 حسابي</a>
+<a href="#/register" class="btn sm account-btn" id="register-link">📝 تسجيل</a>
+<a href="#/login" class="btn sm account-btn" id="login-link">🔐 دخول</a>
+<button type="button" class="btn sm account-btn" id="logout-btn" hidden>خروج ⎋</button>
+<a href="#/post" class="btn sm post-btn" id="post-link">📢 أضف إعلانك</a>
+</div></div>
 <div class="nav2"><div class="w"><nav id="nav"><a href="#/">🏠 الرئيسية</a><a href="#/c/sheep">الأغنام</a><a href="#/c/goat">الماعز</a><a href="#/c/cow">الأبقار</a><a href="#/c/camel">الإبل</a><a href="#/c/horse">الأحصنة</a><a href="#/c/rabbit">الأرانب</a><a href="#/c/poultry">الدواجن</a><a href="#/c/birds">طيور الزينة</a><a href="#/bees">النحل والعسل</a><a href="#/c/feed">الأعلاف</a><a href="#/vet">🩺 الخدمات البيطرية</a><a href="#/breeds">🧬 اختر سلالتك</a><a href="#/me">👤 حسابي</a></nav></div></div>
 </header>
 <main id="app" class="w"></main>
@@ -26,5 +42,6 @@
 <script src="config.js"></script>
 <script src="communes.js"></script>
 <script src="app.js"></script>
+
 </body>
 </html>
