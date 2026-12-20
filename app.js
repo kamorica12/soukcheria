@@ -1,3 +1,4 @@
+
 /* سوق الشريعة — الواجهة (HTML/JS بدون بناء). التخزين: Supabase إن وُضعت بياناته في config.js، وإلا وضع تجريبي محلي. */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const app=$("#app"),C=window.SOUK||{},COM=window.COMMUNES||{},W=Object.keys(COM);
@@ -16,8 +17,33 @@ const CN={};AN.forEach(a=>CN[a[0]]=[a[0],"سوق "+a[1],a[2]]);OT.forEach(o=>CN[
 const SV=["الفحص والتشخيص البيطري","علاج الأغنام والماعز","علاج الأبقار والإبل","علاج الخيول","العمليات الجراحية","العمليات القيصرية","التلقيح الاصطناعي","التلقيحات والتحصينات","متابعة الحمل والولادة","علاج الدواجن"];
 const VA=[["sheep","أغنام"],["goat","ماعز"],["cow","أبقار"],["camel","إبل"],["horse","خيول"],["rabbit","أرانب"],["poultry","دواجن"]];
 const REMOTE={rabbit:"https://images.unsplash.com/photo-1617398881039-4c977f633b0e?auto=format&fit=crop&w=480&h=480&q=70"};
-window.imgFail=(el,k,em)=>{if(REMOTE[k]&&!el.dataset.r){el.dataset.r=1;el.src=REMOTE[k]}else{el.style.display="none";if(el.previousElementSibling)el.previousElementSibling.style.display="grid"}};
-const tp=(k,em)=>`<div class="tp"><span class="tp-fallback" aria-hidden="true">${em}</span><img src="assets/markets/${k}.jpg" alt="${em}" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="imgFail(this,'${k}','${em}')"></div>`;
+
+/* معالجة فشل تحميل صور الأسواق وإظهار الأيقونة البديلة */
+window.imgFail=(el,k,em)=>{
+  if(REMOTE[k]&&!el.dataset.r){
+    el.dataset.r=1;
+    el.src=REMOTE[k];
+  }else{
+    el.style.display="none";
+    const fallback=el.previousElementSibling;
+    if(fallback){
+      fallback.style.display="grid";
+      fallback.textContent=em;
+    }
+  }
+};
+
+/* بطاقة صورة السوق */
+const tp=(k,em)=>`
+<div class="tp">
+  <i class="tp-fallback" aria-hidden="true">${em}</i>
+  <img src="assets/markets/${k}.jpg"
+       alt="${em}"
+       loading="lazy"
+       onload="this.previousElementSibling.style.display='none'"
+       onerror="imgFail(this,'${k}','${em}')">
+</div>`;
+
 const mkTitle=d=>d.replace(/\s+/g," ").trim().slice(0,60);
 /* بيانات تجريبية (للوضع المحلي فقط) */
 const HASIMG=["sheep","goat","cow","camel","horse","feed","poultry","birds","bees","rabbit"];
@@ -62,7 +88,20 @@ function card(a){const fv=load("sc_fav").includes(a.id),im=(a.images||[])[0],c=C
 document.addEventListener("click",e=>{const f=e.target.closest("[data-f]");if(!f)return;e.preventDefault();e.stopPropagation();let l=load("sc_fav"),i=f.dataset.f;l=l.includes(i)?l.filter(x=>x!==i):[...l,i];save("sc_fav",l);f.textContent=l.includes(i)?"❤️":"🤍"},true);
 /* الرئيسية */
 function home(){const L=all(),cnt=k=>L.filter(a=>a.cat===k).length;
-const T=[["horse","سوق الأحصنة"],["camel","سوق الإبل"],["cow","سوق الأبقار"],["sheep","سوق الأغنام"],["goat","سوق الماعز"],["birds","سوق طيور الزينة"],["poultry","سوق الدواجن"],["rabbit","سوق الأرانب"],["feed","سوق الأعلاف"],["bees","سوق النحل والعسل"],["eid","أضاحي العيد"],["breeds","اختر سلالتك"]];
+const T=[
+ ["horse","سوق الأحصنة"],
+ ["camel","سوق الإبل"],
+ ["cow","سوق الأبقار"],
+ ["sheep","سوق الأغنام"],
+ ["goat","سوق الماعز"],
+ ["birds","سوق طيور الزينة"],
+ ["poultry","سوق الدواجن"],
+ ["rabbit","سوق الأرانب"],
+ ["feed","سوق الأعلاف"],
+ ["bees","سوق النحل والعسل"],
+ ["eid","أضاحي العيد"],
+ ["breeds","اختر سلالتك"]
+];
 const col=["#e8f4ea","#f6ead7","#e6f0fa","#fdf0d5","#f3e8f8","#fde2d6"],lk=k=>k==="vet"?"#/vet":k==="bees"?"#/bees":k==="breeds"?"#/breeds":"#/c/"+k;
 const ct=k=>k==="breeds"?"":k==="vet"?clinics().length:k==="bees"?cnt("bees")+cnt("honey"):cnt(k);
 app.innerHTML=`<section class="hero2"><img class="l" src="assets/hero-l.jpg" alt=""><div><h1>سوق الشريعة</h1><h3>السوق المتخصص في المواشي وتربية النحل</h3><span class="pill">انتقِ كبشك .. واختر الأفضل</span></div><img class="r" src="assets/hero-r.jpg" alt=""></section>
@@ -87,7 +126,10 @@ app.innerHTML=`<section class="hero2"><img class="l" src="assets/hero-l.jpg" alt
   <div class="vsh-services">
     ${SV.map((s,i)=>`<span class="vsh-service">${["🩺","🐑","🐄","🐎","🏥","➕","🧬","💉","🐣","🐓"][i]} ${s}</span>`).join("")}
   </div>
-  <div class="vsh-foot">عدد الأطباء والعيادات المسجلة حالياً: <b>${clinics().filter(c=>!c.demo).length}</b></div>
+  <div class="vsh-foot">
+    عدد الأطباء والعيادات المسجلة حالياً:
+    <b>${clinics().filter(c=>!c.demo).length}</b>
+  </div>
 </section>`;
 locSel($("#hw"),document.createElement("select"),"","",1);
 $("#hs").onsubmit=e=>{e.preventDefault();sessionStorage.q=$("#hq").value;sessionStorage.w=$("#hw").value;const c=$("#hc").value;location.hash=c==="bees"?"#/bees":"#/c/"+c}}
@@ -225,4 +267,4 @@ if(h==="/")home();else if(p[1]==="bees")listPage("bees");else if(p[1]==="c"&&(p[
 else if(p[1]==="post"&&ok(p[2]))formPage(p[2]);else if(p[1]==="post")postChooser();else if(p[1]==="edit"){const a=all().find(x=>x.id===p[2]);a&&a.mine&&!a.demo?formPage(a.cat,a):app.innerHTML='<div class="empty">لا يمكنك تعديل هذا الإعلان.</div>'}
 else if(p[1]==="ad")adPage(p[2]);else if(p[1]==="breeds")breedsPage();else if(p[1]==="me")mePage("me");else if(p[1]==="register")mePage("register");else if(p[1]==="login")mePage("login");else home();
 if(SB&&ERR)app.insertAdjacentHTML("afterbegin",`<div class="err" style="margin:10px 0">${ERR}</div>`)}
-addEventListener("hashchange",route);route
+addEventListener("hashchange",route);route();
