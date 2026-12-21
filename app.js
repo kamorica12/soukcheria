@@ -238,4 +238,4 @@ if(h==="/")home();else if(p[1]==="bees")listPage("bees");else if(p[1]==="c"&&(p[
 else if(p[1]==="post"&&ok(p[2]))formPage(p[2]);else if(p[1]==="post")postChooser();else if(p[1]==="edit"){const a=all().find(x=>x.id===p[2]);a&&a.mine&&!a.demo?formPage(a.cat,a):app.innerHTML='<div class="empty">لا يمكنك تعديل هذا الإعلان.</div>'}
 else if(p[1]==="ad")adPage(p[2]);else if(p[1]==="breeds")breedsPage();else if(p[1]==="me")mePage("me");else if(p[1]==="register")mePage("register");else if(p[1]==="login")mePage("login");else if(p[1]==="forgot")mePage("forgot");else if(p[1]==="reset")mePage("reset");else home();
 if(SB&&ERR)app.insertAdjacentHTML("afterbegin",`<div class="err" style="margin:10px 0">${ERR}</div>`)}
-addEventListener("hashchange",route);route
+addEventListener("hashchange",route);route()
