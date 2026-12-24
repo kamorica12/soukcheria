@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://soukcheria.k-djeddi.workers.dev/sitemap.xml
