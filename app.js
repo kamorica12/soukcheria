@@ -31,6 +31,7 @@ const clRow=c=>({fname:c.fname,lname:c.lname,phone:c.phone,wil:c.wil,com:c.com,a
 const showDemo=()=>!SB||C.SHOW_DEMO;
 const all=()=>[...(SB?REM:load("sc_ads").map(a=>({...a,mine:1}))),...(showDemo()?DEMO:[])];
 const clinics=()=>[...(SB?RCL:load("sc_cl").map(a=>({...a,mine:1}))),...(showDemo()?DEMOCL:[])];
+const myCl=()=>clinics().find(x=>x.mine&&!x.demo);
 async function syncUser(){if(!SB)return;const{data:{session}}=await SB.auth.getSession();const u=session&&session.user;UID=u?u.id:null;ANON=!u||!!u.is_anonymous;EMAIL=(u&&u.email)||"";if(!UID||ANON)window.SC_PROFILE=null;updateAccountBar()}
 async function ensureUser(){await syncUser();if(UID&&!ANON)return UID;throw new Error("يلزم تسجيل الدخول بالبريد الإلكتروني وكلمة المرور قبل النشر.");}
 async function loadData(){try{await syncUser();const[a,c]=await Promise.all([SB.from("ads").select("*").eq("status","active").order("created_at",{ascending:false}).limit(300),SB.from("clinics").select("*").eq("status","active").order("created_at",{ascending:false}).limit(300)]);if(a.error)throw a.error;if(c.error)throw c.error;REM=a.data.map(mapAd);RCL=c.data.map(mapCl);ERR=""}catch(e){console.error(e);REM=[];RCL=[];ERR="تعذر الاتصال بقاعدة البيانات، حاول لاحقاً."}}
@@ -81,7 +82,7 @@ app.innerHTML=`<section class="hero2"><img class="l" src="assets/hero-l.jpg" alt
       <a class="vsh-main-btn" href="#/vet">📍 ابحث عن عيادتك</a>
     </div>
     <div class="vsh-actions">
-      <a class="vsh-add-btn" href="#/vet/add">＋ سجّل عيادتك البيطرية</a>
+      ${myCl()?`<a class="vsh-add-btn" href="#/vet/edit/${myCl().id}">✏️ تعديل عيادتي</a>`:`<a class="vsh-add-btn" href="#/vet/add">＋ سجّل عيادتك البيطرية</a>`}
     </div>
   </div>
   <div class="vsh-services">
@@ -166,17 +167,17 @@ const b=$("#pb");b.disabled=true;b.textContent="جارٍ الحفظ...";
 try{const id=await saveRec("ads","sc_ads",rec,adRow,ad&&ad.id,orig);location.hash="#/ad/"+id}catch(e){console.error(e);er("تعذر الحفظ، حاول مرة أخرى");b.disabled=false;b.textContent=ad?"حفظ التعديلات":"نشر الإعلان"}}}
 /* الخدمات البيطرية */
 const mapsQ=c=>`https://www.google.com/maps?q=${c.lat},${c.lng}`,mapsD=c=>`https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`;
-function vetPage(){app.innerHTML=`<h2 style="margin-top:18px">📍 دليل الأطباء البيطريين <a class="btn sm" href="#/vet/add">＋ سجّل عيادتك</a></h2><p class="mt">ابحث عن طبيب بيطري أو عيادة حسب الولاية والبلدية ونوع الخدمة.</p>
+function vetPage(){app.innerHTML=`<h2 style="margin-top:18px">📍 دليل الأطباء البيطريين ${myCl()?`<a class="btn sm" href="#/vet/edit/${myCl().id}">✏️ تعديل عيادتي</a>`:`<a class="btn sm" href="#/vet/add">＋ سجّل عيادتك</a>`}</h2><p class="mt">ابحث عن طبيب بيطري أو عيادة حسب الولاية والبلدية ونوع الخدمة.</p>
 <div class="flt" style="margin-bottom:12px"><div class="two"><div><label>الولاية</label><select class="in" id="w"></select></div><div><label>البلدية</label><select class="in" id="c"></select></div></div><div class="two"><div><label>نوع الخدمة</label><select class="in" id="sv"><option value="">كل الخدمات</option>${SV.map(s=>`<option>${s}</option>`).join("")}</select></div><div><label>الحيوان</label><select class="in" id="an"><option value="">كل الحيوانات</option>${VA.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join("")}</select></div></div><label>بحث بالاسم</label><input class="in" id="q" data-ar placeholder="اسم الطبيب أو العيادة"></div>
 <div class="mt" id="cn"></div><div class="grid" id="rs" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))"></div>`;
 locSel($("#w"),$("#c"),sessionStorage.w||"","",1);sessionStorage.w="";
 const run=()=>{const w=$("#w").value,c=$("#c").value,sv=$("#sv").value,an=$("#an").value,q=$("#q").value.trim();
 const r=clinics().filter(x=>(!w||x.wil===w)&&(!c||x.com===c)&&(!sv||x.services.includes(sv))&&(!an||x.animals.includes(an))&&(!q||(x.fname+" "+x.lname+" "+(x.desc||"")).includes(q)));
-$("#cn").textContent="الأطباء والعيادات المسجلة: "+r.length;$("#rs").innerHTML=r.length?r.map(clCard).join(""):'<div class="empty" style="grid-column:1/-1">لا يوجد أطباء بيطريون مسجلون بهذه المعايير.</div>'};
+$("#cn").textContent="الأطباء والعيادات المسجلة: "+r.length;$("#rs").innerHTML=r.length?r.map(clCard).join(""):'<div class="empty" style="grid-column:1/-1">لا يوجد أطباء بيطريون مسجلون بهذه المعايير.</div>';$$("[data-dc]").forEach(b=>b.onclick=async()=>{const id=b.dataset.dc,o=clinics().find(x=>x.id===id);if(!o||!o.mine||o.demo)return;if(!confirm("حذف العيادة نهائياً؟ لا يمكن التراجع عن هذه العملية."))return;b.disabled=true;if(await delRec("clinics","sc_cl",id,o.images)){toast("تم حذف العيادة");await ensure();run()}else b.disabled=false})};
 $$("#w,#c,#sv,#an,#q").forEach(e=>{e.oninput=run;e.onchange=run});run()}
 function clCard(c){const im=c.images||[];return`<div class="clc">${c.demo?'<span class="tag">تجريبي</span>':""}<div class="ph">${im[0]?`<img src="${esc(im[0])}" loading="lazy" alt="">`:"🩺"}</div><div class="cb"><div class="ct">د. ${esc(c.fname)} ${esc(c.lname)}</div><div class="mt">📍 ${esc(c.wil)} · ${esc(c.com)}${c.address?" — "+esc(c.address):""}</div><div>${c.services.slice(0,4).map(s=>`<span class="sm2" style="background:var(--bl);color:var(--b);margin:2px 0 2px 4px;display:inline-block">${esc(s)}</span>`).join("")}</div>
 <details><summary>التفاصيل</summary><p style="white-space:pre-wrap">${esc(c.desc||"")}</p>${c.services.length>4?`<p class="mt">${c.services.map(esc).join("، ")}</p>`:""}${c.other?`<p class="mt">خدمات أخرى: ${esc(c.other)}</p>`:""}<p class="mt">يعالج: ${c.animals.map(a=>(VA.find(v=>v[0]===a)||[0,a])[1]).join("، ")||"—"}</p><div class="thumbs">${im.slice(1).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" style="width:80px;height:60px;object-fit:cover;border-radius:6px"></a>`).join("")}</div></details>
-<div class="acts">${c.phone?`<a class="btn" href="tel:${esc(c.phone)}">📞 اتصال</a><strong class="phone-number" dir="ltr" style="display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--ln);border-radius:9px;font-size:15px">${esc(c.phone)}</strong>`:""}<a class="btn g" target="_blank" rel="noopener" href="${mapsQ(c)}">🗺️ عرض الموقع</a><a class="btn s" target="_blank" rel="noopener" href="${mapsD(c)}">🧭 الاتجاهات</a></div></div></div>`}
+<div class="acts">${c.phone?`<a class="btn" href="tel:${esc(c.phone)}">📞 اتصال</a><strong class="phone-number" dir="ltr" style="display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--ln);border-radius:9px;font-size:15px">${esc(c.phone)}</strong>`:""}<a class="btn g" target="_blank" rel="noopener" href="${mapsQ(c)}">🗺️ عرض الموقع</a><a class="btn s" target="_blank" rel="noopener" href="${mapsD(c)}">🧭 الاتجاهات</a>${c.mine&&!c.demo?`<a class="btn s" href="#/vet/edit/${c.id}">✏️ تعديل</a><button type="button" class="btn o" data-dc="${c.id}">🗑️ حذف</button>`:""}</div></div></div>`}
 /* استمارة العيادة */
 function mapPicker(la,ln,el){if(!window.L){el.innerHTML='<div class="empty">تعذر تحميل الخريطة. أدخل خط العرض وخط الطول يدوياً.</div>';return null}
 const m=L.map(el).setView([+la.value||28.5,+ln.value||2.6],la.value?15:5);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© مساهمو OpenStreetMap"}).addTo(m);let mk=null;
@@ -184,7 +185,7 @@ const set=(a,b,fly)=>{la.value=a.toFixed(6);ln.value=b.toFixed(6);if(mk)mk.setLa
 m.on("click",e=>set(e.latlng.lat,e.latlng.lng));if(la.value&&ln.value)set(+la.value,+ln.value);
 [la,ln].forEach(x=>x.onchange=()=>{const a=parseFloat(la.value),b=parseFloat(ln.value);if(isFinite(a)&&isFinite(b))set(a,b,1)});
 return{locate(){if(!navigator.geolocation)return toast("المتصفح لا يدعم تحديد الموقع");navigator.geolocation.getCurrentPosition(p=>set(p.coords.latitude,p.coords.longitude,1),()=>toast("تعذر تحديد موقعك، اضغط على الخريطة"))}}}
-function clinicForm(cl){const items=(cl?cl.images:[]).map(u=>({src:u,url:u})),orig=[...(cl?cl.images:[])];
+function clinicForm(cl){if(!cl){const mc=myCl();if(mc){toast("لديك عيادة مسجّلة مسبقاً؛ يمكنك تعديلها أو حذفها.");location.hash="#/vet/edit/"+mc.id;return}}const items=(cl?cl.images:[]).map(u=>({src:u,url:u})),orig=[...(cl?cl.images:[])];
 app.innerHTML=`<div class="form"><a href="#/vet" class="mt">‹ الخدمات البيطرية</a><h2>${cl?"تعديل العيادة":"+ أضف عيادتك البيطرية"}</h2>
 <div class="two"><div><label>الاسم <b>*</b></label><input class="in" id="fn" data-ar value="${esc(cl?cl.fname:"")}"></div><div><label>اللقب <b>*</b></label><input class="in" id="ln2" data-ar value="${esc(cl?cl.lname:"")}"></div></div>
 <label>رقم الهاتف <b>*</b></label><input class="in" id="ph" type="tel" inputmode="tel" placeholder="05XXXXXXXX" value="${esc(cl?cl.phone:"")}">
@@ -204,7 +205,7 @@ if(!v("#fn")||!v("#ln2"))return er("أدخل الاسم واللقب");if(!/^(0|
 if(!(la>=18&&la<=38&&lo>=-9&&lo<=12))return er("حدّد موقع العيادة على الخريطة (داخل الجزائر)");if(!sv.length&&!v("#ot"))return er("اختر خدمة واحدة على الأقل");if(!an.length)return er("اختر الحيوانات التي تعالجها");
 if([v("#fn"),v("#ln2"),v("#ad"),v("#ds"),v("#ot")].some(t=>/[A-Za-z]/.test(t)))return er("يرجى الكتابة باللغة العربية");
 const rec={fname:v("#fn"),lname:v("#ln2"),phone:ph,wil:v("#wl"),com:v("#cm"),address:v("#ad"),lat:la,lng:lo,desc:v("#ds"),services:sv,other:v("#ot"),animals:an,_items:items};
-const b=$("#pb");b.disabled=true;b.textContent="جارٍ الحفظ...";try{await saveRec("clinics","sc_cl",rec,clRow,cl&&cl.id,orig);toast("تم حفظ العيادة");location.hash="#/vet"}catch(e){console.error(e);er("تعذر الحفظ، حاول مرة أخرى");b.disabled=false;b.textContent=cl?"حفظ التعديلات":"نشر العيادة"}}}
+const b=$("#pb");b.disabled=true;b.textContent="جارٍ الحفظ...";try{if(!cl&&SB){const uid=await ensureUser();const q=await SB.from("clinics").select("id").eq("owner",uid).limit(1);if(!q.error&&q.data&&q.data.length){b.disabled=false;b.textContent="نشر العيادة";toast("لديك عيادة مسجّلة مسبقاً؛ تم تحويلك إلى تعديلها.");location.hash="#/vet/edit/"+q.data[0].id;return}}await saveRec("clinics","sc_cl",rec,clRow,cl&&cl.id,orig);toast("تم حفظ العيادة");location.hash="#/vet"}catch(e){console.error(e);er("تعذر الحفظ، حاول مرة أخرى");b.disabled=false;b.textContent=cl?"حفظ التعديلات":"نشر العيادة"}}}
 /* الحساب والتسجيل */
 function updateAccountBar(){const a=$("#account-link"),r=$("#register-link"),l=$("#login-link"),o=$("#logout-btn");if(!a)return;const signed=!!UID&&!ANON;if(signed){const first=window.SC_PROFILE?.first_name||"";const last=window.SC_PROFILE?.last_name||"";a.textContent=(first+" "+last).trim()||"👤 حسابي";a.href="#/me";a.hidden=false;r.hidden=true;l.hidden=true;o.hidden=false}else{a.hidden=true;r.hidden=false;l.hidden=false;o.hidden=true}}
 async function logoutUser(){if(!SB)return;const{error}=await SB.auth.signOut();if(error){toast("تعذر تسجيل الخروج: "+error.message);return}UID=null;ANON=true;EMAIL="";window.SC_PROFILE=null;stale();updateAccountBar();location.hash="#/";await route()}
